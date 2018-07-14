@@ -2,7 +2,7 @@
 
 ## Algoritmo A Star
 
-El algoritmo A* o A Star permite diseñar una solución a problemas de entorno y planificación de trayectorias para sistemas robóticos basados en vehículos o robots guiados de forma autónoma, obteniendo el camino más corto, rápido y óptimo, desde el punto de partida hasta el punto destin. Presenta una diferencia respecto a otros algoritmos, como el Algoritmo de Dijkstra, ya que permite definir la trayectoria óptima sin necesidad de recorrer y evaluar todos los nodos de la pista, basándose en cálculos de distancias euclideanas, desde el punto de origen al punto actual y desde el punto actual al destino, y costos de movimientos entre un nodo y otro. 
+El algoritmo A* o A Star permite diseñar una solución a problemas de entorno y planificación de trayectorias para sistemas robóticos basados en vehículos o robots guiados de forma autónoma, obteniendo el camino más corto, rápido y óptimo, desde el punto de partida hasta el punto destino. Presenta una diferencia respecto a otros algoritmos, como el Algoritmo de Dijkstra, ya que permite definir la trayectoria óptima sin necesidad de recorrer y evaluar todos los nodos de la pista, basándose en cálculos de distancias euclideanas, desde el punto de origen al punto actual y desde el punto actual al destino, y costos de movimientos entre un nodo y otro. 
 
 El desarrollo del algoritmo se basa en la definición de dos conjuntos de nodos pertenecientes a las divisiones de la pista, los todos los nodos sin evaluar, que son buenos candidatos o nodos adyacentes a alguno ya evaluado, (lista abierta) y los nodos evaluados (lista cerrada), así como la definición del nodo padre, que es el nodo del cual se genera otro nodo como posible candidato de la trayectoria. Además, el recorrido de los nodos está basado en los siguientes parámetros que se definen para cada uno de los nodos: 
 
@@ -11,7 +11,7 @@ El desarrollo del algoritmo se basa en la definición de dos conjuntos de nodos 
 * Parámetro F: Se define como la suma algebraica de los parámetros G y H. 
 
 ![](https://github.com/AGV-G1USB/MotionPlanning/blob/master/AStar.png)
-                                       **Figura 1: Algoritmo A Star**
+**Figura 1: Algoritmo A Star**
 
 Se parte de los parámetros de las posiciones de inicio (horizontal y vertical), las posiciones del objetivo (horizontal y vertical), las posiciones (horizontales y verticales) de los obstáculos, la resolución de las cuadrículas de la pista, y el radio asignado al robot. 
 
@@ -28,7 +28,7 @@ Posteriormente, se procede a extraer el primer elemento de la lista abierta y gu
 Para el tercer paso, es necesario evaluar en cuál de los tres casos posibles para los nodos adyacentes se encuentra el algoritmo: 
 
 * Caso A: Se verifica que las posiciones del nodo actual correspondan a las posiciones del nodo objetivo; de ser así, se detiene el recorrido de la pista así como la construcción de la trayectoria. En este caso, la trayectoria final se obtiene recorriendo de forma inversa la lista de nodos padres desde el punto objetivo hasta el origen. 
-* Caso B: Se verifica que el nodo adyacente que está siendo evaluado no sea un obstáculo, así como se verifica la condición de coalición, que consiste en calcular la distancia entre el nodo evaluado y el nodo adyacente, y constatar que sea mayor la relación entre el radio del robot y el tamaño de la cuadrícula considerada como nodo. 
+* Caso B: Se verifica que el nodo adyacente que está siendo evaluado no sea un obstáculo, así como se verifica la condición de colición, que consiste en calcular la distancia entre el nodo evaluado y el nodo adyacente, y constatar que sea mayor la relación entre el radio del robot y el tamaño de la cuadrícula considerada como nodo. 
 * Caso C: Se verifica que el nodo adyacente no haya sido evaluado previamente, es decir, que no pertenezca a la lista cerrada. De ser así, no se toma en consideración dicho nodo. 
 * Caso D: Se verifica que el nodo pertenezca a la lista abierta y se vuelven a calcular los valores de los parámetros F, G y H.  Luego, se compara el costo G original del nodo con el costo G actual, si éste último es mejor se coloca ese nodo como el nodo padre del nodo extraído, de lo contrario, no se toma en cuenta el nodo. 
 * Caso E: Para el resto de los nodos adyacetnes, se establece como padre el nodo extraído y se recalculan los parámetros F, G y H, para luego ser añadidos a la lista abierta. 
@@ -43,9 +43,9 @@ Esta función consiste en extraer la información correspondiente de la posició
 
 Se define una clase que especifica las características de cada uno de los nodos de la trayectoria: posición horizontal del nodo (x), posición vertical del nodo (y), costo del nodo y un identificador o bandera del nodo. Es a partir de esta clase sobre la que se desarrollan los pasos y evaluaciones de cada uno de los nodos, para el recorrido del grafo. 
 
-El algoritmo A Star recibe como parámetros las posiciones horizontal y vertical de inicio, las posiciones horizontal y vertical del objetivo, el tamaño definido para los nodos y el radio del robot. Así como al inicio se debe definir las dimensiones de la pista. 
+El algoritmo A Star [2] recibe como parámetros las posiciones horizontal y vertical de inicio, las posiciones horizontal y vertical del objetivo, el tamaño definido para los nodos y el radio del robot. Así como al inicio se debe definir las dimensiones de la pista. 
 
-Inicialmente, se hace un request al servidor proporcionado por el preparador, el Ing. Said Alvarado, para obtener todas las pelotas dispuestas en la pista. A partir de ello, se pasa dicha lista de pelotas obtenidas en la variable `response` a una función que permite clasificar las pelotas como objetivos y obstáculos. Por otra parte, partiendo de las identificaciones de las pelotas azul y amarillo, cuyas posiciones eran próximas entre sí, se clasificó dicha ubicación como la posición de robot o punto de inicio del algoritmo A Star. Estas funciones son: 
+Inicialmente, se hace un request al servidor proporcionado por el preparador [3], el Ing. Said Alvarado, para obtener todas las pelotas dispuestas en la pista. A partir de ello, se pasa dicha lista de pelotas obtenidas en la variable `response` a una función que permite clasificar las pelotas como objetivos y obstáculos. Por otra parte, partiendo de las identificaciones de las pelotas azul y amarillo, cuyas posiciones eran próximas entre sí, se clasificó dicha ubicación como la posición de robot o punto de inicio del algoritmo A Star. Estas funciones son: 
 
 ```Python
 
@@ -79,7 +79,7 @@ def distanceStart_Target ( balls, mediaX, mediaY ):
         gy = balls.y[position]
 ```
 
-Por otra parte, para evitar coaliciones entre el robot y los obstáculos, se definió el tamaño del robot como siete veces el tamaño de la cuadrícula, y a su vez, se implementó una función que permitiera aumentar el tamaño de los obstáculos y generar cuatro paredes alrededor del mismo, cuyas dimensiones serían de dos (2) veces el radio del obstáculo.
+Por otra parte, para evitar colisiones entre el robot y los obstáculos, se definió el tamaño del robot como siete veces el tamaño de la cuadrícula, y a su vez, se implementó una función que permitiera aumentar el tamaño de los obstáculos y generar cuatro paredes alrededor del mismo, cuyas dimensiones serían de dos (2) veces el radio del obstáculo.
 
 ```Python
 def squares(obstacles):
@@ -118,7 +118,7 @@ def squares(obstacles):
 
 Además, se diseñaron tres funciones en el caso de que se realizara la competencia; sin embargo, no fueron implementadas en las pruebas finales. 
 
-Una de ellas, `semiSquares`, estaba destinada a generar semicuadrados sobre cada objetivo, del mismo modo que se realizaron los cuadrados de los obstáculos, pero en este caso, se tenía la finalidad de implementar sólo tres paredes, dejando una disponible para que el robot llegara al objetivo con la orientación respectiva, quedando disponible para facilitar el recorrido de retorno a la meta. Es decir, dicha pared que no iba a ser implementada estaba planificada para permitir una trayectoria más directa hacia la meta evitando la posibilidad de perder a la pelota modificando la orientación del robot o realizando giros sobre su mismo eje. 
+Una de ellas, `semiSquares`, estaba destinada a generar semicuadrados sobre cada objetivo, del mismo modo que se realizaron los cuadrados de los obstáculos, pero en este caso, se tenía la finalidad de implementar sólo tres paredes, dejando una disponible para que el robot llegara al objetivo con la orientación respectiva, para facilitar el recorrido de retorno a la meta. Es decir, dicha pared que no iba a ser implementada estaba planificada para permitir una trayectoria más directa hacia la meta evitando la posibilidad de perder a la pelota modificando la orientación del robot o realizando giros sobre su mismo eje. 
 
 ```Python
 
@@ -143,10 +143,11 @@ def comparationLists(balls, ballsAnt, obstacles, obstaclesAnt):
 
 ## Referencias
 
-[1]"Pathfinding: A* - lambda lab 85", lambda lab 85, 2018. [Online]. Available: https://www.lanshor.com/pathfinding-a-estrella/. [Accessed: 14- Jul- 2018].
+[1] "Pathfinding: A* - lambda lab 85", lambda lab 85, 2018. [Online]. Available: https://www.lanshor.com/pathfinding-a-estrella/.
 
-[2]A. Sakai, "PythonRobotics - PathPlanning", GitHub, 2018. [Online]. Available: https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/AStar. [Accessed: 14- Jul- 2018].
+[2] A. Sakai, "PythonRobotics - PathPlanning", GitHub, 2018. [Online]. Available: https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/AStar.
 
+[3] Alvarado, Said, "EC3883-CollorBallTracker", GitHub, 2018. [Online]. Available: https://github.com/SaidAlvarado/EC3883-ColorBallTracker
 
 
 #
