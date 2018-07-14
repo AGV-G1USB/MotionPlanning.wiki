@@ -11,7 +11,7 @@ El desarrollo del algoritmo se basa en la definición de dos conjuntos de nodos 
 * Parámetro F: Se define como la suma algebraica de los parámetros G y H. 
 
 ![](https://github.com/AGV-G1USB/MotionPlanning/blob/master/AStar.png)
-**Figura 1: Algoritmo A Star**
+                                       **Figura 1: Algoritmo A Star**
 
 Se parte de los parámetros de las posiciones de inicio (horizontal y vertical), las posiciones del objetivo (horizontal y vertical), las posiciones (horizontales y verticales) de los obstáculos, la resolución de las cuadrículas de la pista, y el radio asignado al robot. 
 
@@ -40,8 +40,6 @@ Este procedimiento se realiza hasta que el nodo actual de evaluación correspond
 Esta función consiste en extraer la información correspondiente de la posición y el costo más óptimo de los nodos evaluados, y almacenar dichas posiciones en las listas del recorrido final, para ser retornadas y enviadas como referencia al control del robot. 
 
 ## Implementación del algoritmo y otras consideraciones
-
-recibe: start goal obstacles gridsize robotsize y def de las dimensiones de la pista
 
 Se define una clase que especifica las características de cada uno de los nodos de la trayectoria: posición horizontal del nodo (x), posición vertical del nodo (y), costo del nodo y un identificador o bandera del nodo. Es a partir de esta clase sobre la que se desarrollan los pasos y evaluaciones de cada uno de los nodos, para el recorrido del grafo. 
 
