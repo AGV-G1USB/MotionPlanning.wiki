@@ -47,7 +47,12 @@ Esta función consiste en extraer la información correspondiente de la posició
 
 recibe: start goal obstacles gridsize robotsize y def de las dimensiones de la pista
 
-Se define una clase que especifica las características de cada uno de los nodos de la trayectoria: posición horizontal del nodo (x), posición vertical del nodo (y), costo del nodo y un identificador o bandera del nodo. 
+Se define una clase que especifica las características de cada uno de los nodos de la trayectoria: posición horizontal del nodo (x), posición vertical del nodo (y), costo del nodo y un identificador o bandera del nodo. Es a partir de esta clase sobre la que se desarrollan los pasos y evaluaciones de cada uno de los nodos, para el recorrido del grafo. 
+
+El algoritmo A Star recibe como parámetros las posiciones horizontal y vertical de inicio, las posiciones horizontal y vertical del objetivo, el tamaño definido para los nodos y el radio del robot. Así como al inicio se debe definir las dimensiones de la pista. 
+
+
+ 
 
 
 
