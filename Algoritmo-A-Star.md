@@ -133,7 +133,7 @@ def comparationColors(balls , obstacles , car):
 
 ```
 
-La tercera función, `comparationLists`, tenía como objetivo detectar cambios en las posiciones de las pelotas objetivo y de los obstáculos y sólo en ese caso, detener el seguimiento de la trayectoria del robot y realizar un nuevo cálculo de la misma.
+La tercera función, `comparationLists`, tenía como objetivo detectar cambios en las posiciones de las pelotas objetivo y de los obstáculos, para sólo en ese caso, detener el seguimiento de la trayectoria del robot y realizar un nuevo cálculo de la misma.
 
 ```Python
 
