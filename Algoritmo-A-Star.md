@@ -27,15 +27,11 @@ Posteriormente, se procede a extraer el primer elemento de la lista abierta y gu
 
 Para el tercer paso, es necesario evaluar en cuál de los tres casos posibles para los nodos adyacentes se encuentra el algoritmo: 
 
-Caso A: Se verifica que las posiciones del nodo actual correspondan a las posiciones del nodo objetivo; de ser así, se detiene el recorrido de la pista así como la construcción de la trayectoria. En este caso, la trayectoria final se obtiene recorriendo de forma inversa la lista de nodos padres desde el punto objetivo hasta el origen. 
-
-Caso B: Se verifica que el nodo adyacente que está siendo evaluado no sea un obstáculo, así como se verifica la condición de coalición, que consiste en calcular la distancia entre el nodo evaluado y el nodo adyacente, y constatar que sea mayor la relación entre el radio del robot y el tamaño de la cuadrícula considerada como nodo. 
-
-Caso C: Se verifica que el nodo adyacente no haya sido evaluado previamente, es decir, que no pertenezca a la lista cerrada. De ser así, no se toma en consideración dicho nodo. 
-
-Caso D: Se verifica que el nodo pertenezca a la lista abierta y se vuelven a calcular los valores de los parámetros F, G y H.  Luego, se compara el costo G original del nodo con el costo G actual, si éste último es mejor se coloca ese nodo como el nodo padre del nodo extraído, de lo contrario, no se toma en cuenta el nodo. 
-
-Caso E: Para el resto de los nodos adyacetnes, se establece como padre el nodo extraído y se recalculan los parámetros F, G y H, para luego ser añadidos a la lista abierta. 
+* Caso A: Se verifica que las posiciones del nodo actual correspondan a las posiciones del nodo objetivo; de ser así, se detiene el recorrido de la pista así como la construcción de la trayectoria. En este caso, la trayectoria final se obtiene recorriendo de forma inversa la lista de nodos padres desde el punto objetivo hasta el origen. 
+* Caso B: Se verifica que el nodo adyacente que está siendo evaluado no sea un obstáculo, así como se verifica la condición de coalición, que consiste en calcular la distancia entre el nodo evaluado y el nodo adyacente, y constatar que sea mayor la relación entre el radio del robot y el tamaño de la cuadrícula considerada como nodo. 
+* Caso C: Se verifica que el nodo adyacente no haya sido evaluado previamente, es decir, que no pertenezca a la lista cerrada. De ser así, no se toma en consideración dicho nodo. 
+* Caso D: Se verifica que el nodo pertenezca a la lista abierta y se vuelven a calcular los valores de los parámetros F, G y H.  Luego, se compara el costo G original del nodo con el costo G actual, si éste último es mejor se coloca ese nodo como el nodo padre del nodo extraído, de lo contrario, no se toma en cuenta el nodo. 
+* Caso E: Para el resto de los nodos adyacetnes, se establece como padre el nodo extraído y se recalculan los parámetros F, G y H, para luego ser añadidos a la lista abierta. 
 
 Por otra parte, se debe reordenar la lista abierta de forma ascendente en función del parámetro F de los nodos.  
 
