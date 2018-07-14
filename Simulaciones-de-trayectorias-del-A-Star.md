@@ -1,7 +1,13 @@
-.
+A continuación, se muestran algunas de las simulaciones realizadas con las trayectorias obtenidas con el algoritmo de A Star, y los videos de las implementaciones en el robot. 
 
+## Simulaciones
 
-HOLA ANNA TE PONGO AQUI LOS LINKS DE LOS VIDEOS QUE HE SUBIDO A YOUTUBE
+### Trayectoria simple
+
+A continuación se muestra el resultado de la trayectoria más simple, sin obstáculos en la pista. En este caso, el recorrido de los nodos es único debido 
+
+![](https://github.com/AGV-G1USB/MotionPlanning/blob/master/Simulacion1_Grafico.jpg)
+
 
 [Pared de obstaculos](https://www.youtube.com/edit?o=U&video_id=VENVcKR5-Jk)
 
