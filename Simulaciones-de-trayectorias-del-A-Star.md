@@ -1,6 +1,6 @@
 A continuación, se muestran algunas de las simulaciones realizadas con las trayectorias obtenidas con el algoritmo de A Star, y los videos de las implementaciones en el robot. 
 
-## Simulaciones
+## Simulaciones y demostraciones
 
 ### Trayectoria simple
 
