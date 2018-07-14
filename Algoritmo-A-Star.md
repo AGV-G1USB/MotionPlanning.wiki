@@ -1,4 +1,4 @@
-# Algoritmo de Planificación de trayectorias: A STAR
+# Algoritmo de Planificación de trayectorias
 
 ## Algoritmo A Star
 
