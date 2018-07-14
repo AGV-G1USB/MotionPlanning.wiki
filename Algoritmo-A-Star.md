@@ -147,7 +147,7 @@ def comparationLists(balls, ballsAnt, obstacles, obstaclesAnt):
 
 [2] A. Sakai, "PythonRobotics - PathPlanning", GitHub, 2018. [Online]. Available: https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/AStar.
 
-[3] Alvarado, Said, "EC3883-CollorBallTracker", GitHub, 2018. [Online]. Available: https://github.com/SaidAlvarado/EC3883-ColorBallTracker
+[3] S. Alvarado, "EC3883-CollorBallTracker", GitHub, 2018. [Online]. Available: https://github.com/SaidAlvarado/EC3883-ColorBallTracker
 
 
 #
