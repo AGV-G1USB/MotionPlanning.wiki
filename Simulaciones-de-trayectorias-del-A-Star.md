@@ -9,7 +9,7 @@ A continuación se muestra el resultado de la trayectoria más simple, sin obst�
 ![](https://github.com/AGV-G1USB/MotionPlanning/blob/master/Simulacion1_Grafico.jpg)
 
 
-[Pared de obstaculos](https://www.youtube.com/edit?o=U&video_id=VENVcKR5-Jk)
+[Pared de obstaculos](https://www.youtube.com/watch?v=VENVcKR5-Jk)
 
 [2 objetivos](https://www.youtube.com/watch?v=I3lKyM11XU0)
 
