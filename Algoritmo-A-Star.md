@@ -8,7 +8,7 @@ El desarrollo del algoritmo se basa en la definición de dos conjuntos de nodos 
 * Parámetro H: Se define como la distancia euclideana mínima y óptima desde el nodo evaluado hasta el nodo objetivo, sin tomar en cuenta la ubicación o presencia de obstáculos en la pista. 
 * Parámetro F: Se define como la suma algebraica de los parámetros G y H. 
 
-![](https://github.com/AGV-G1USB/MotionPlanning/blob/master/AStar.JPG)
+![](https://github.com/AGV-G1USB/MotionPlanning/blob/master/AStar.png)
 
 Se parte de los parámetros de las posiciones de inicio (horizontal y vertical), las posiciones del objetivo (horizontal y vertical), las posiciones (horizontales y verticales) de los obstáculos, la resolución de las cuadrículas de la pista, y el radio asignado al robot. 
 
