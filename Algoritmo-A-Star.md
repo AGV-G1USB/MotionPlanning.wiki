@@ -51,8 +51,100 @@ Se define una clase que especifica las características de cada uno de los nodos
 
 El algoritmo A Star recibe como parámetros las posiciones horizontal y vertical de inicio, las posiciones horizontal y vertical del objetivo, el tamaño definido para los nodos y el radio del robot. Así como al inicio se debe definir las dimensiones de la pista. 
 
+Inicialmente, se hace un request al servidor proporcionado por el preparador, el Ing. Said Alvarado, para obtener todas las pelotas dispuestas en la pista. A partir de ello, se pasa dicha lista de pelotas obtenidas en la variable `response` a una función que permite clasificar las pelotas como objetivos y obstáculos. Por otra parte, partiendo de las identificaciones de las pelotas azul y amarillo, cuyas posiciones eran próximas entre sí, se clasificó dicha ubicación como la posición de robot o punto de inicio del algoritmo A Star. Estas funciones son: 
 
+```Python
+
+class cordinates:
+
+def colorClassification(response):
+
+```
+
+En el caso de que se presentaran diversas pelotas objetivos en la pista, se implementó una función que permitiera determinar por medio del cálculo de la distancia euclideana entre la posición del robot y de cada una de las pelotas objetivo, cuál de estas se encontraba ubicada más cerca, para ser enviada al algoritmo A Star como punto de inicio. 
+
+```Python
+def distanceStart_Target ( balls, mediaX, mediaY ):
+
+    dst, position, distance = 0, 0, 0
+    distance = math.sqrt( math.pow((mediaX - balls.x[0]), 2) + math.pow((mediaY - balls.y[0]), 2) )
+
+    for i in range(len(balls.x)):
+
+        dst = math.sqrt( math.pow((mediaX - balls.x[i]), 2) + math.pow((mediaY - balls.y[i]), 2) )
+        
+        if dst <= distance:
+            distance = dst
+            position = i
+
+    return position
+...
+        # Goal position
+        position = distanceStart_Target ( balls, sx, sy )
+        gx = balls.x[position]
+        gy = balls.y[position]
+```
+
+Por otra parte, para evitar coaliciones entre el robot y los obstáculos, se definió el tamaño del robot como siete veces el tamaño de la cuadrícula, y a su vez, se implementó una función que permitiera aumentar el tamaño de los obstáculos y generar cuatro paredes alrededor del mismo, cuyas dimensiones serían de dos (2) veces el radio del obstáculo.
+
+```Python
+def squares(obstacles):
+
+    ox, oy = [], []
+
+    for k in range(len(obstacles.x)):
+        
+        dist = int(100*obstacles.cordinates[k])
+
+        x1 = obstacles.x[k] - 2*dist
+        x2 = obstacles.x[k] + 2*dist
+        y1 = obstacles.y[k] - 2*dist
+        y2 = obstacles.y[k] + 2*dist
+        x = x2 - x1
+        y = y2 - y1
+        
+        for i in range((int)(y)):
+            ox.append(x1)
+            oy.append(y1 + i)
+        for i in range((int)(y) + 1):
+            ox.append(x2)
+            oy.append(y1 + i)
+        for i in range((int)(x)):
+            ox.append(x1 + i)
+            oy.append(y1)
+        for i in range((int)(x)):
+            ox.append(x1 + i)
+            oy.append(y2)
+
+    return ox, oy
+...
+        # Tamaño del carrito
+        robot_size = 7.0
+```
+
+Además, se diseñaron tres funciones en el caso de que se realizara la competencia. 
+
+Una de ellas, semiSquares, estaba destinada a generar semicuadrados sobre cada objetivo, del mismo modo que se realizaron los cuadrados de los obstáculos, pero en este caso, se tenía la finalidad de implementar sólo tres paredes, dejando una disponible para que el robot llegara al objetivo con la orientación respectiva, quedando disponible para facilitar el recorrido de retorno a la meta. Es decir, dicha pared que no iba a ser implementada estaba planificada para permitir una trayectoria más directa hacia la meta evitando la posibilidad de perder a la pelota modificando la orientación del robot o realizando giros sobre su mismo eje. 
+
+```Python
+
+def semiSquares(obstacles , balls):
+
+```
+
+
+```Python
+
+def comparationColors(balls , obstacles , car):
+
+```
  
+
+```Python
+
+def comparationLists(balls, ballsAnt, obstacles, obstaclesAnt):
+
+```
 
 
 
