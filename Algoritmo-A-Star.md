@@ -6,13 +6,8 @@
 Se define una clase que especifica las características de cada uno de los nodos de la trayectoria: posición horizontal del nodo (x), posición vertical del nodo (y), costo del nodo y un identificador o bandera del nodo. 
 
 
-""" CALCULO DE LA TRAYECTORIA FINAL """
-La función que permite determinar la trayectoria final para el recorrido del robot, parte de las posiciones del nodo de destino, el conjunto de todos los nodos ya evaluados, el tamaño de la pista y de las cuadrículas de la misma, y finalmente retorna las listas de las posiciones en horizontal y las posiciones en vertical del recorrido obtenido. 
-
-Esta función consiste en extraer la información correspondiente de la posición y el costo más óptimo de los nodos evauados, y almancenar dichas posiciones en las listas del recorrido final, para ser retornadas y enviadas como referencia al control del robot. 
-
-
 """
+ALGORITMO
 Planificación de trayectoria con el algoritmo A*
 
 NOTAS: - Lista abierta: Todos los nodos sin evaluar
@@ -46,270 +41,36 @@ NOTAS: - Lista abierta: Todos los nodos sin evaluar
    del valor F de las celdas
 
 5. Volver al paso 1
-"""
-def a_star_planning(sx, sy, gx, gy, ox, oy, reso, rr):
-    """
-    sx: Posición x del nodo de inicio
-    sy: Posición y del nodo de inicio
-    gx: Posición x del nodo objetivo
-    gy: Posición y del nodo objetivo
-    ox: Lista de posiciones x de los obstáculos
-    oy: Lista de posiciones x de los obstáculos
-    reso: Resolución de la grilla
-    rr: Radio del robot
-    """
 
-    # Inicialización del nodo de partida
-    nstart = Node(round(sx / reso), round(sy / reso), 0.0, -1)
+Se parte de los parámetros de las posiciones de inicio (horizontal y vertical), las posiciones del objetivo (horizontal y vertical), las posiciones (horizontales y verticales) de los obstáculos, la resolución de las cuadrículas de la pista, y el radio asignado al robot. 
 
-    # Inicialización del nodo de llegada
-    ngoal = Node(round(gx / reso), round(gy / reso), 0.0, -1)
+El procedimiento de la función, comienza inicializando el nodo de partida y el nodo de llegada con los parámetros recibidos, y ajustando las posiciones de los obstáculos a la resolución del mapa para poder definir la región de la pista donde se ubican los mismos. 
 
-    # Se ajustan las posiciones de los obstáculos a la resolución del mapa
-    ox = [iox / reso for iox in ox]
-    oy = [ioy / reso for ioy in oy]
+Luego, se procede a definir la forma de recorrido de las cuadrículas que en este caso se manejan como nodos del grafo de recorrido. Para cada nodo evaluado, se van a realizar comparaciones con los ocho nodos adyacentes, que son definidos con las posiciones en horizontal y vertical, respecto al nodo evaluado, y el costo del mismo """MODELO BASE PARA G""". 
 
-    # Se define la región del mapa sobre la cual existen obstáculos
-    obmap, minx, miny, maxx, maxy, xw, yw = calc_obstacle_map(ox, oy, reso, rr)
+Se procede a ejecutar los pasos del algoritmo, comenzando por definir las listas de los nodos evaluados (lista cerrada) y los nodos sin evaluar (lista abierta). Además, se agrega como primer elemento de la lista abierta el nodo de partida, que debe ser el primer elemento a ser evaluado. 
 
-    # Modelo base para G (ver descripción de la función)
-    motion = get_motion_model()
+De forma correspondiente al primer paso, se debe extraer el primer nodo de la lista abierta y definirlo como el nodo actual de evaluación. Así como, se emplea una función que permite calcular la distancia euclidieana más cercana (distancia óptima) desde la coordenada del nodo actual hasta el nodo objetivo, de manera que se pueda asegurar que se recorren sólo los nodos que permiten llegar de la forma más rápida al objetivo sin tener que realizar el recorrido y evaluación de cada uno de los nodos de la pista. 
 
-    # Inicialización de las listas abierta y cerrada (diccionario vacío)
-    openset, closedset = dict(), dict()
-    openset[calc_index(nstart, xw, minx, miny)] = nstart # El nodo de partida se anexa a la lista abierta (Paso 0)
+Posteriormente, se procede a extraer el primer elemento de la lista abierta y guardarlo en la lista cerrada, así como identificar los nodos adyacentes al nodo actual como modelo de movimiento o recorrido de trayectorias, lo que corresponde al segundo paso.
 
- 
-    while 1:
-        # Se extrae el primer nodo de la lista abierta y se define como el nodo actual(Paso 1)
-        c_id = min(
-            openset, key=lambda o: openset[o].cost + calc_h(ngoal, openset[o].x, openset[o].y))
-        current = openset[c_id]
-        #  print("current", current)
+Posteriomente,es necesario evaluar en cuál de los tres casos posibles, del tercer paso, se encuentra el algoritmo: 
 
-        # Mostrar animación (NO ES PARTE DEL ALGORITMO)
-        if show_animation:
-            plt.plot(current.x * reso, current.y * reso, "xc")
-            if len(closedset.keys()) % 10 == 0:
-                plt.pause(0.001)
-         
-        """
-        De aquí en adelante se siguen los pasos 2 y 3 del algoritmo
-        """
+Caso A: Se verifica que las posiciones del nodo actual correspondan a las posiciones del nodo objetivo; de ser así, se detiene el recorrido de la pista así como la construcción de la trayectoria. 
 
-        # Paso 3, caso a (Se ha llegado a la meta, finaliza la construcción de la trayectoria)
-        if current.x == ngoal.x and current.y == ngoal.y:
-            print("Find goal")
-            ngoal.pind = current.pind
-            ngoal.cost = current.cost
-            break
+Caso B: Se verifica que el nodo adyacente que está siendo evaluado no sea un obstáculo, así como se verifica la condición de coalición, que consiste en verificar que la distancia entre el nodo evaluado sea mayor que la relación entre el radio del robot y el tamaño de la cuadrícula considerada como nodo. 
 
-        # Se extrae el primer elemento de la lista abierta y se inserta en la lista cerrada (Paso 2)
-        del openset[c_id]
-        closedset[c_id] = current
+Caso C: Se verifica que el nodo adyacente no haya sido evaluado previamente, es decir, que no pertenezca a la lista cerrada. 
 
-        # Se asigna al nodo el modelo de movimiento
-        for i in range(len(motion)):
-            node = Node(current.x + motion[i][0], current.y + motion[i][1],
-                        current.cost + motion[i][2], c_id)
-            n_id = calc_index(node, xw, minx, miny)
+Caso D: Se verifica que el nodo pertenezca a la lista abierta y se vuelven a calcular los valores de los costos F;G;H. 
 
-            # Paso 3, caso b (el nodo es un obstáculo)
-            if not verify_node(node, obmap, minx, miny, maxx, maxy):
-                continue
+Este procedimiento se realiza hasta que el nodo actual de evaluación corresponda con el nodo meta, en ese caso, se reconstruye la trayectoria final, con una función que permite determinar la trayectoria final para el recorrido del robot, partiendo de las posiciones del nodo de destino, el conjunto de todos los nodos ya evaluados, el tamaño de la pista y de las cuadrículas de la misma, y finalmente retorna las listas de las posiciones en horizontal y las posiciones en vertical del recorrido obtenido. 
 
-            # Paso 3, caso c (el nodo ya fue evaluado)
-            if n_id in closedset:
-                continue
-
-            # Paso 3, caso d (el nodo ya está en la lisa abierta y se recalculan F,G y H)
-            if n_id in openset:
-                if openset[n_id].cost > node.cost:
-                    openset[n_id].cost = node.cost
-                    openset[n_id].pind = c_id
-            else:
-                openset[n_id] = node
-
-    # Se reconstruye la trayectoria final una vez hallado el nodo de meta
-    rx, ry = calc_final_path(ngoal, closedset, reso)
-
-    return rx, ry
-
-
-"""
-Función que, dada la coordenada (x,y) de un nodo, calcula la distancia optimista
-desde el mismo hasta el nodo de llegada. 
-
-NOTA: La métrica utilizada es la distancia euclideana, no distancia de Manhattan
-"""
-def calc_h(ngoal, x, y):
-    w = 10.0  # weight of heuristic
-    d = w * math.sqrt((ngoal.x - x)**2 + (ngoal.y - y)**2)
-    return d
-
-
-"""
-Función que verifica si un nodo dado constituye un obstáculo, o si este pertenece a la
-región con obstáculos
-"""
-def verify_node(node, obmap, minx, miny, maxx, maxy):
-
-    if node.x < minx:
-        return False
-    elif node.y < miny:
-        return False
-    elif node.x >= maxx:
-        return False
-    elif node.y >= maxy:
-        return False
-
-    if obmap[node.x][node.y]:
-        return False
-
-    return True
-
-
-"""
-ox: Lista de posiciones en x de los obstáculos
-oy: Lista de posiciones en y de los obstáculos
-reso: Resolución del mapa
-vr: Radio del robot
-"""
-def calc_obstacle_map(ox, oy, reso, vr):
-
-    """
-    Ubica los menores puntos en el eje x y el eje y para 
-    delimitar la región del mapa en la cual hay obstáculos
-    """
-    
-|   minx = round(min(ox))
-    miny = round(min(oy))
-    maxx = round(max(ox))
-    maxy = round(max(oy))
-    #  print("minx:", minx)
-    #  print("miny:", miny)
-    #  print("maxx:", maxx)
-    #  print("maxy:", maxy)
-
-    xwidth = round(maxx - minx)
-    ywidth = round(maxy - miny)
-    #  print("xwidth:", xwidth)
-    #  print("ywidth:", ywidth)
-
-    # obstacle map generation
-
-    
-    # Genera un mapa de xwidth x ywidth de ceros
-    obmap = [[False for i in range(xwidth)] for i in range(ywidth)]
-
-    
-    for ix in range(xwidth):
-        x = ix + minx
-        for iy in range(ywidth):
-            y = iy + miny
-            #  print(x, y)
-            for iox, ioy in zip(ox, oy):
-                # Condición para evitar colisión
-                d = math.sqrt((iox - x)**2 + (ioy - y)**2)
-                if d <= vr / reso:
-                    obmap[ix][iy] = True
-                    break
-
-    return obmap, minx, miny, maxx, maxy, xwidth, ywidth
-
-"""
-???
-"""
-def calc_index(node, xwidth, xmin, ymin):
-    return (node.y - ymin) * xwidth + (node.x - xmin)
-
-
-"""
-Permite asignar la ponderación de cada una de las casillas
-adyacentes a una posición dada. Cada fila de la lista motion
-representa las ocho celdas adyacentes a la posición actual.
-1: dx (derecha), dy (arriba)
--1: dx (izquierda), dy (abajo)
-
-"""
-def get_motion_model():
-    # dx, dy, cost
-    motion = [[1, 0, 1],
-              [0, 1, 1],
-              [-1, 0, 1],
-              [0, -1, 1],
-              [-1, -1, math.sqrt(2)],
-              [-1, 1, math.sqrt(2)],
-              [1, -1, math.sqrt(2)],
-              [1, 1, math.sqrt(2)]]
-
-    return motion
-
-
-def main():
-    print(__file__ + " start!!")
-
-    # start and goal position
-    sx = 2.0  # [m]
-    sy = 5.0  # [m]
-    gx = 45.0  # [m]
-    gy = 20.0
-
-
-    """
-    sx = 10.0  # [m]
-    sy = 10.0  # [m]
-    gx = 50.0  # [m]
-    gy = 50.0  # [m] """
-    " reso "
-    grid_size = 1.0  # [m]
-    robot_size = 1.0  # [m]
-
-    " Inicialización de las listas vacías de obstáculos para las posiciones en x e y "
-    ox, oy = [], []
-
-    " Generación de los obstáculos "
-    for i in range(60):
-        ox.append(i)
-        oy.append(0.0)
-    for i in range(60):
-        ox.append(60.0)
-        oy.append(i)
-    for i in range(61):
-        ox.append(i)
-        oy.append(60.0)
-    for i in range(61):
-        ox.append(0.0)
-        oy.append(i)
-    for i in range(40):
-        ox.append(20.0)
-        oy.append(i)
-    for i in range(40):
-        ox.append(40.0)
-        oy.append(60.0 - i)
-
-    if show_animation:
-        plt.plot(ox, oy, ".k")
-        plt.plot(sx, sy, "xr")
-        plt.plot(gx, gy, "xb")
-        plt.grid(True)
-        plt.axis("equal")
-
-    " Parámetro que se debe enviar al carrito "
-    rx, ry = a_star_planning(sx, sy, gx, gy, ox, oy, grid_size, robot_size)
-    #print(rx, ry)
-   
-    if show_animation:
-        plt.plot(rx, ry, "-r")
-        plt.show()
-
-
-if __name__ == '__main__':
-    main(
+Esta función consiste en extraer la información correspondiente de la posición y el costo más óptimo de los nodos evaluados, y almacenar dichas posiciones en las listas del recorrido final, para ser retornadas y enviadas como referencia al control del robot. 
 
 ## Implementación del algoritmo y otras consideraciones
 
-
+recibe: start goal obstacles gridsize robotsize y def de las dimensiones de la pista
 
 ## Referencias
 
