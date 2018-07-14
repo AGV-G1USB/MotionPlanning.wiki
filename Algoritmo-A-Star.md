@@ -153,3 +153,8 @@ def comparationLists(balls, ballsAnt, obstacles, obstaclesAnt):
 [1]"Pathfinding: A* - lambda lab 85", lambda lab 85, 2018. [Online]. Available: https://www.lanshor.com/pathfinding-a-estrella/. [Accessed: 14- Jul- 2018].
 
 [2]A. Sakai, "PythonRobotics - PathPlanning", GitHub, 2018. [Online]. Available: https://github.com/AtsushiSakai/PythonRobotics/tree/master/PathPlanning/AStar. [Accessed: 14- Jul- 2018].
+
+
+
+#
+[Regresar a la página anterior](https://github.com/AGV-G1USB/MotionPlanning/wiki)
