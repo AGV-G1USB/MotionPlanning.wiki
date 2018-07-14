@@ -1,40 +1,12 @@
 # Algoritmo de Planificación de trayectorias: A STAR
 
-## Algoritmo
+## Algoritmo A*
 
-El desarrollo del algoritmo se basa en la definición de dos conjuntos de nodos pertenecientes a las divisiones de la pista, los todos los nodos sin evaluar (lista abierta) y los nodos evaluados (lista vacía), así como la definición del nodo padre, que es el nodo del cual se genera otro nodo como posible candidato de la trayectoria. Además, el recorrido de los nodos está basado en los siguientes parámetros que se definen para cada uno de los nodos: 
+El desarrollo del algoritmo se basa en la definición de dos conjuntos de nodos pertenecientes a las divisiones de la pista, los todos los nodos sin evaluar (lista abierta) y los nodos evaluados (lista cerrada), así como la definición del nodo padre, que es el nodo del cual se genera otro nodo como posible candidato de la trayectoria. Además, el recorrido de los nodos está basado en los siguientes parámetros que se definen para cada uno de los nodos: 
 
 * Parámetro G: Se define como el costo de ir desde el nodo padre al nodo actual, se basa en el cálculo de la distancia euclideana desde cada nodo a los nodos adyacentes. En este caso, se tomó el costo para los nodos cuyo movimiento consistía en dar un paso horizontal o vertical, como uno "1"; y para aquellos nodos en los que el movimiento consistía en un paso en diagonal, el nodo estada dado por un factor de la raíz cuadrática de dos, "sqrt(2)". 
 * Parámetro H: Se define como la distancia euclideana mínima y óptima desde el nodo evaluado hasta el nodo objetivo, sin tomar en cuenta la ubicación o presencia de obstáculos en la pista. 
 * Parámetro F: Se define como la suma algebraica de los parámetros G y H. 
-
-"""
-ALGORITMO
-Planificación de trayectoria con el algoritmo A*
-
-0. La celda de origen se añade a la lista abierta
-
-1. Se extrae el primer elemento de la lista abierta y se inserta en la lista cerrada 
-
-2. Se escogen los nodos adyacentes al nodo escogido
-
-3. Para cada nodo adyacente:
-
-   a) Si el nodo es el objetivo, se ha construido exitosamente la trayectoria. Se recorre
-      la cadena de padres en sentido inverso hasta llegar al origen
-   b) Si el nodo es un obstáculo, éste se ignora
-   c) Si el nodo está en la lista cerrada (ya fue evaluado), éste se ignora
-   d) Si el nodo ya está en la lista abierta: 
-      - Si su costo G es mejor que el actual se recalculan F, G y H, 
-        y se coloca como padre el nodo extraído.
-      - Si su costo G no es mejor que el actual, éste se ignora
-   e) Para el resto de los nodos adyacentes, se establece como padre el nodo extraído y se
-      recalculan F, G, H. Después se añaden a la lista abierta
-
-4. Se ordena la lista abierta. Ésta es una lista ordenada de manera ascendente en función
-   del valor F de las celdas
-
-5. Volver al paso 1
 
 Se parte de los parámetros de las posiciones de inicio (horizontal y vertical), las posiciones del objetivo (horizontal y vertical), las posiciones (horizontales y verticales) de los obstáculos, la resolución de las cuadrículas de la pista, y el radio asignado al robot. 
 
