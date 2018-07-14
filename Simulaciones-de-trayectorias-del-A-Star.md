@@ -12,3 +12,7 @@ HOLA ANNA TE PONGO AQUI LOS LINKS DE LOS VIDEOS QUE HE SUBIDO A YOUTUBE
 [Y otro](https://www.youtube.com/watch?v=NJALIjUUOqw)
 
 [y otro](https://www.youtube.com/watch?v=Nn_r-FfMP2g)
+
+
+#
+[Regresar a la página anterior](https://github.com/AGV-G1USB/MotionPlanning/wiki)
