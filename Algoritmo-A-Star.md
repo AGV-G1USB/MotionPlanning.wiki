@@ -122,31 +122,30 @@ def squares(obstacles):
         robot_size = 7.0
 ```
 
-Además, se diseñaron tres funciones en el caso de que se realizara la competencia. 
+Además, se diseñaron tres funciones en el caso de que se realizara la competencia; sin embargo, no fueron implementadas en las pruebas finales. 
 
-Una de ellas, semiSquares, estaba destinada a generar semicuadrados sobre cada objetivo, del mismo modo que se realizaron los cuadrados de los obstáculos, pero en este caso, se tenía la finalidad de implementar sólo tres paredes, dejando una disponible para que el robot llegara al objetivo con la orientación respectiva, quedando disponible para facilitar el recorrido de retorno a la meta. Es decir, dicha pared que no iba a ser implementada estaba planificada para permitir una trayectoria más directa hacia la meta evitando la posibilidad de perder a la pelota modificando la orientación del robot o realizando giros sobre su mismo eje. 
+Una de ellas, `semiSquares`, estaba destinada a generar semicuadrados sobre cada objetivo, del mismo modo que se realizaron los cuadrados de los obstáculos, pero en este caso, se tenía la finalidad de implementar sólo tres paredes, dejando una disponible para que el robot llegara al objetivo con la orientación respectiva, quedando disponible para facilitar el recorrido de retorno a la meta. Es decir, dicha pared que no iba a ser implementada estaba planificada para permitir una trayectoria más directa hacia la meta evitando la posibilidad de perder a la pelota modificando la orientación del robot o realizando giros sobre su mismo eje. 
 
 ```Python
 
 def semiSquares(obstacles , balls):
 
 ```
-
+Otra de las funciones, `comparationColors`, tenía como objetivo verificar la presencia de pelotas del mismo color de los identificadores del robot en alguna otra parte de la pista. En caso de que así fuese, se tomaba como el identificador del robot aquel par de pelotas azul-amarillo de distancia más cercana. 
 
 ```Python
 
 def comparationColors(balls , obstacles , car):
 
 ```
- 
+
+La tercera función, `comparationLists`, tenía como objetivo detectar cambios en las posiciones de las pelotas objetivo y de los obstáculos y sólo en ese caso, detener el seguimiento de la trayectoria del robot y realizar un nuevo cálculo de la misma.
 
 ```Python
 
 def comparationLists(balls, ballsAnt, obstacles, obstaclesAnt):
 
 ```
-
-
 
 ## Referencias
 
