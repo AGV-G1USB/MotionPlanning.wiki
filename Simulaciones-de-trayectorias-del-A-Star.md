@@ -13,11 +13,11 @@ A continuación se muestra el resultado de la trayectoria más simple, sin obst�
 
 [2 objetivos](https://www.youtube.com/watch?v=I3lKyM11XU0)
 
-[Otro vid](https://www.youtube.com/watch?v=vezJvST6IYU)
+[Dos paredes de elementos, una pared con 3 obstaculos y la otra con dos obstáculos y un objetivo](https://www.youtube.com/watch?v=vezJvST6IYU)
 
-[Y otro](https://www.youtube.com/watch?v=NJALIjUUOqw)
+[Pirámide de obstáculos y dento un objetivo](https://www.youtube.com/watch?v=NJALIjUUOqw)
 
-[y otro](https://www.youtube.com/watch?v=Nn_r-FfMP2g)
+[Varios obstáculos y dos objetivos](https://www.youtube.com/watch?v=Nn_r-FfMP2g)
 
 
 #
