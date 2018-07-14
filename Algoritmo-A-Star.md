@@ -2,21 +2,15 @@
 
 ## Algoritmo
 
-""" CLASE """
-Se define una clase que especifica las características de cada uno de los nodos de la trayectoria: posición horizontal del nodo (x), posición vertical del nodo (y), costo del nodo y un identificador o bandera del nodo. 
+El desarrollo del algoritmo se basa en la definición de dos conjuntos de nodos pertenecientes a las divisiones de la pista, los todos los nodos sin evaluar (lista abierta) y los nodos evaluados (lista vacía), así como la definición del nodo padre, que es el nodo del cual se genera otro nodo como posible candidato de la trayectoria. Además, el recorrido de los nodos está basado en los siguientes parámetros que se definen para cada uno de los nodos: 
 
+* Parámetro G: Se define como el costo de ir desde el nodo padre al nodo actual, se basa en el cálculo de la distancia euclideana desde cada nodo a los nodos adyacentes. En este caso, se tomó el costo para los nodos cuyo movimiento consistía en dar un paso horizontal o vertical, como uno "1"; y para aquellos nodos en los que el movimiento consistía en un paso en diagonal, el nodo estada dado por un factor de la raíz cuadrática de dos, "sqrt(2)". 
+* Parámetro H: Se define como la distancia euclideana mínima y óptima desde el nodo evaluado hasta el nodo objetivo, sin tomar en cuenta la ubicación o presencia de obstáculos en la pista. 
+* Parámetro F: Se define como la suma algebraica de los parámetros G y H. 
 
 """
 ALGORITMO
 Planificación de trayectoria con el algoritmo A*
-
-NOTAS: - Lista abierta: Todos los nodos sin evaluar
-       - Lista cerrada: Nodos evaluados
-       - Nodo padre: Nodo por el cual se llega a tener en cuenta un nodo 
-                     dado como posible candidato
-       - G: Coste de ir desde el nodo padre al actual
-       - H: Distancia mínima y optimista (ignorando los obstáculos) al destino
-       - F: G + H 
 
 0. La celda de origen se añade a la lista abierta
 
@@ -71,6 +65,10 @@ Esta función consiste en extraer la información correspondiente de la posició
 ## Implementación del algoritmo y otras consideraciones
 
 recibe: start goal obstacles gridsize robotsize y def de las dimensiones de la pista
+
+Se define una clase que especifica las características de cada uno de los nodos de la trayectoria: posición horizontal del nodo (x), posición vertical del nodo (y), costo del nodo y un identificador o bandera del nodo. 
+
+
 
 ## Referencias
 
